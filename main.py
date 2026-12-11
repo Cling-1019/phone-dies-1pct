@@ -10,6 +10,12 @@ import os
 
 LINE = "At 1%, my phone gasps, dims, and dies - right after I typed the perfect reply I will never send."
 
+# Gate guard: /output/entry.txt must be UTF-8 text of 1 to 140 characters,
+# exactly one line, not only whitespace. Fail loudly instead of shipping
+# an invalid entry.
+if not (1 <= len(LINE) <= 140) or "\n" in LINE or not LINE.strip():
+    raise ValueError("entry line violates the 140-character gate")
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
